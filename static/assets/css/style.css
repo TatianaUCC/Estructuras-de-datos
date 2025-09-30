@@ -1,0 +1,466 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", sans-serif;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 24px;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 280px;
+  background: rgba(30, 27, 75, 0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.nav-item svg {
+  flex-shrink: 0;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-pic {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  background: rgba(30, 27, 75, 0.4);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-y: auto;
+}
+
+/* Now Playing Section */
+.now-playing {
+  display: flex;
+  gap: 64px;
+  margin-bottom: 64px;
+  align-items: center;
+}
+
+.album-art {
+  flex-shrink: 0;
+}
+
+.album-art img {
+  width: 200px;         /* antes: 280px */
+  height: 200px;        /* antes: 280px */
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.player-info {
+  flex: 1;
+  max-width: 600px;
+}
+
+.song-title {
+  font-size: 32px;      /* antes: 40px */
+  margin-bottom: 8px;
+  line-height: 1.2;
+  font-weight: 700;
+  word-break: break-word; /* Evita que se salga del contenedor */
+}
+
+.artist-name {
+  font-size: 16px;      /* antes: 18px */
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Progress Bar */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.time {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  min-width: 45px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.progress-handle {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.progress-bar:hover .progress-handle {
+  opacity: 1;
+}
+
+/* Player Controls */
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;            /* antes: 24px */
+}
+
+.control-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 40px;          /* antes: 56px */
+  height: 40px;         /* antes: 56px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.play-btn {
+  width: 56px;          /* antes: 72px */
+  height: 56px;         /* antes: 72px */
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e1b4b;
+}
+
+.play-btn:hover {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Playlists Section */
+.playlists-section {
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.playlists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.playlist-card {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.playlist-card:hover {
+  transform: translateY(-8px);
+}
+
+.playlist-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playlist-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-icon {
+  font-size: 64px;
+}
+
+.playlist-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Songs List */
+.songs-section {
+  margin-top: 48px;
+}
+
+.song-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.song-list li {
+  padding: 10px 16px;   /* antes: 16px 20px */
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;      /* agrega si no tienes */
+}
+
+.song-list li:hover,
+.song-list li.reproduciendo {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Search Bar */
+.search-bar {
+  display: none;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background: none;
+  padding: 0;
+  position: static;
+  border: none;
+  min-width: 0;
+  box-shadow: none;
+}
+
+.search-bar.open {
+  display: flex;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Up Next Section */
+.up-next-section {
+  max-width: 400px; /* Ajusta el ancho máximo */
+}
+
+.up-next-section .song-list li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Formulario crear playlist bonito */
+#crearPlaylistBox {
+  margin: 1.5rem 0 2.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.btn-crear-playlist {
+  background: linear-gradient(90deg, #6a5af9 0%, #f857a6 100%);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.7rem 1.8rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px #0002;
+}
+.btn-crear-playlist:hover {
+  background: linear-gradient(90deg, #f857a6 0%, #6a5af9 100%);
+  transform: scale(1.04);
+}
+
+.form-crear-playlist {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  background: #2d2a5a;
+  padding: 0.7rem 1.2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.form-crear-playlist input[type="text"] {
+  background: #211f3a;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  font-size: 1rem;
+  width: 180px;
+  outline: none;
+}
+
+.btn-guardar-playlist {
+  background: linear-gradient(90deg, #a18cd1 0%, #fbc2eb 100%);
+  color: #222;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-guardar-playlist:hover {
+  background: linear-gradient(90deg, #fbc2eb 0%, #a18cd1 100%);
+  color: #111;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .now-playing {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .song-title {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    padding: 16px;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    flex: 1;
+  }
+
+  .nav-item span {
+    display: none;
+  }
+
+  .user-profile {
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 0;
+    padding-left: 16px;
+  }
+
+  .main-content {
+    padding: 24px;
+  }
+
+  .album-art img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .song-title {
+    font-size: 36px;
+  }
+
+  .playlists-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .search-bar {
+    min-width: 90%;
+  }
+}
