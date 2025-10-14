@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj Digital Moderno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado con reloj principal -->
+        <div class="main-clock-section">
+            <div class="clock-display">
+                <div id="clock">10:09:41</div>
+                <span id="period">PM</span>
+            </div>
+            <div id="date">MIÉ, OCT 26, 2023</div>
+            <div id="timezone">UTC -5 (COLOMBIA)</div>
+        </div>
+
+        <!-- Selector de temas -->
+        <div class="themes-section">
+            <p class="section-label">TEMAS</p>
+            <div class="theme-selector">
+                <button class="theme-btn" data-theme="purple"></button>
+                <button class="theme-btn" data-theme="blue"></button>
+                <button class="theme-btn" data-theme="green"></button>
+                <button class="theme-btn" data-theme="pink"></button>
+            </div>
+        </div>
+
+        <!-- Pestañas de navegación -->
+        <div class="tabs">
+
+            <button class="tab-btn" data-tab="alarm">ALARMA</button>
+            <button class="tab-btn" data-tab="timer">TEMPORIZADOR/CRONÓMETRO</button>
+        </div>
+
+        <!-- Panel de configuración de formato -->
+        <div class="settings-panel">
+            <div class="setting-item">
+                <label class="switch">
+                    <input type="checkbox" id="formatoSwitch">
+                    <span class="slider"></span>
+                </label>
+                <span class="setting-label">FORMATO 12 HORAS</span>
+            </div>
+
+        </div>
+
+        <!-- Contenido de las pestañas -->
+        <div class="tab-content">
+            <!-- Pestaña Clima (ahora solo muestra el clima predeterminado, sin controles) -->
+            <div class="tab-panel active" id="weather-panel">
+                <div class="content-grid">
+                    <div class="weather-section">
+                        <p class="section-label">CLIMA ACTUAL</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña Alarma -->
+            <div class="tab-panel active" id="alarm-panel">
+                <div class="content-grid">
+                    <div class="alarm-section">
+                        <button class="control-btn primary" id="nuevaAlarmaBtn">NUEVA ALARMA</button>
+                        <form id="formNuevaAlarma" style="display:none; margin-top: 15px;">
+                            <div class="input-container">
+                            <input type="time" id="horaAlarma" required>
+                            </div>
+                            <div class="input-container">
+                            <input type="text" id="nombreAlarma" placeholder="Nombre de la alarma" required>
+                            </div>
+                            <button type="submit" class="control-btn">GUARDAR</button>
+                            <button type="button" class="control-btn" id="cancelarAlarmaBtn">CANCELAR</button>
+                        </form>
+                        <div class="alarm-card" id="alarmasLista"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña Temporizador/Cronómetro -->
+            <div class="tab-panel" id="timer-panel">
+                <div class="content-grid-three">
+                    <div class="timer-section">
+                        <p class="section-label">TEMPORIZADOR</p>
+                        <div class="timer-card">
+                            <div style="margin-bottom:1em;">
+                                <div class="input-container">
+                                    <input type="text" id="timerInput" placeholder="00:00:00" maxlength="8" autocomplete="off">
+                                </div>
+                                <label for="timerInput">hh:mm:ss</label>
+                                <button id="timerSet" class="control-btn" style="margin-left:1em;">FIJAR</button>
+                            </div>
+                            <div class="timer-display">00:00:00</div>
+                            <div class="timer-controls">
+                                <button class="control-btn" id="timerStart">INICIAR</button>
+                                <button class="control-btn" id="timerReset">REINICIAR</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stopwatch-section">
+                        <p class="section-label">CRONÓMETRO</p>
+                        <div class="stopwatch-card">
+                            <div class="stopwatch-toggle">
+                                <button class="toggle-btn active" id="timerBtn">⏱️</button>
+                            </div>
+                            <div class="stopwatch-display" style="font-size: 3em; font-weight: bold;">00:00:00</div>
+                            <div class="stopwatch-controls">
+                                <button class="control-btn" id="stopwatchStart">INICIAR</button>
+                                <button class="control-btn" id="stopwatchLap">VUELTA</button>
+                                <button class="control-btn" id="stopwatchStop">DETENER</button>
+                            </div>
+                            <div class="laps-display" id="lapsDisplay"></div>
+                        </div>
+                    </div>
+
+                    <!-- Reemplaza la sección de notas rápidas por esto -->
+                    <div class="chart-section">
+                        <p class="section-label">NOTAS RÁPIDAS</p>
+                        <div class="chart-card" style="max-width:350px;margin:auto;">
+                            <input id="quickNotesTitle" type="text" placeholder="Título de la nota" style="width:100%;margin-bottom:8px;" />
+                            <textarea id="quickNotes" rows="3" style="width:100%;resize:none;" placeholder="Escribe tu nota aquí..."></textarea>
+                            <button id="quickNotesBtn">GUARDAR NOTA</button>
+                            <div id="savedNotes" style="margin-top:18px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Modal de alarma bonito -->
+    <div id="alarmaModal">
+      <div class="alarma-modal-card">
+        <div class="alarma-modal-icon">⏰</div>
+        <div id="alarmaModalHora" class="alarma-modal-hora"></div>
+        <div id="alarmaModalNombre" class="alarma-modal-nombre"></div>
+        <button id="detenerAlarmaBtn">Detener alarma</button>
+      </div>
+    </div>
+
+    <audio id="alarmaSonido" src="{{ url_for('static', filename='sounds/alarma.mp3') }}" preload="auto"></audio>
+
+    <script>
+        window.ALARMAS_INICIALES = {{ alarmas|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+
